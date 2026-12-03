@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report a situation | Sahara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z" fill="#fff"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="#0E5A5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Sahara</a>
+    <nav class="site-nav" aria-label="Main"><a href="index.html" style="display:inline">Back to home</a></nav>
+  </header>
+</div>
+
+<main class="form-page">
+  <div id="formArea">
+    <h1>Report a situation</h1>
+    <p class="intro">Only a photo and a location are needed. Everything else is optional.</p>
+
+    <form id="reportForm" novalidate>
+      <section class="fsec first">
+        <div class="fhead"><h2>Your details</h2><span class="tag">Optional</span></div>
+        <p class="hint">Leave blank to stay anonymous.</p>
+        <div class="two">
+          <input class="field" id="name" name="name" type="text" placeholder="Name" autocomplete="name" aria-label="Your name">
+          <input class="field" id="contact" name="contact" type="text" placeholder="Email or phone" autocomplete="off" aria-label="Your email or phone number">
+        </div>
+      </section>
+
+      <section class="fsec">
+        <div class="fhead"><h2>Photo</h2><span class="tag req">Required</span></div>
+        <div class="photo-actions">
+          <button type="button" class="btn btn-teal" id="btnCamera">Take photo</button>
+          <label class="btn btn-outline" for="fileInput">Browse files</label>
+        </div>
+        <input id="fileInput" type="file" accept="image/*" hidden>
+        <input id="fileCapture" type="file" accept="image/*" capture="environment" hidden>
+        <div class="preview" id="preview" hidden>
+          <img id="previewImg" alt="Photo you added">
+          <div class="meta"><strong>Photo added</strong><button type="button" id="removePhoto">Remove photo</button></div>
+        </div>
+      </section>
+
+      <section class="fsec">
+        <div class="fhead"><h2>Location</h2><span class="tag req">Required</span></div>
+        <div class="loc-status" id="locStatus" role="status"><span class="dot"></span><span id="locText">Location not detected yet</span></div>
+        <div class="loc-row"><button type="button" class="btn btn-outline" id="btnLocate">Use my current location</button></div>
+        <p class="hint">Can&rsquo;t detect it? Type the place instead.</p>
+        <input class="field" id="location" name="location" type="text" placeholder="Street, landmark or area" aria-label="Location">
+      </section>
+
+      <section class="fsec">
+        <div class="fhead"><h2>Description</h2><span class="tag">Optional</span></div>
+        <p class="hint">Add a short paragraph if you can.</p>
+        <textarea class="field" id="description" name="description" placeholder="How is the person acting? What is the situation?" aria-label="Description"></textarea>
+      </section>
+
+      <section class="fsec" style="border-bottom:0">
+        <label class="consent"><input type="checkbox" id="consent">
+          <span>I confirm this report is true to the best of my knowledge. I understand that false reports waste emergency resources, and that I may be held responsible for the consequences of a deliberately false report.</span></label>
+        <p class="error" id="formError" role="alert"></p>
+        <div class="submit-wrap"><button type="submit" class="btn btn-red" id="btnSubmit">Send report</button></div>
+      </section>
+    </form>
+  </div>
+
+  <section class="success" id="success" hidden>
+    <h1>Thank you.</h1>
+    <p class="intro">Your report was sent. Nearby responders have been alerted.</p>
+    <p class="id" id="entryId"></p>
+    <div class="actions"><button class="btn btn-teal" id="again" type="button">Send another report</button><a class="btn btn-outline" href="index.html">Back to home</a></div>
+  </section>
+</main>
+
+<dialog id="cameraDialog" aria-label="Camera">
+  <video id="video" autoplay playsinline muted></video>
+  <div class="row"><button type="button" class="btn btn-outline" id="camCancel">Cancel</button><button type="button" class="btn btn-teal" id="camShoot">Capture</button></div>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/report.js"></script>
+</body>
+</html>
